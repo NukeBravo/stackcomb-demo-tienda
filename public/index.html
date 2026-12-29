@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head><title>Tienda</title></head>
+  <body>
+    <img src="logo.png">
+    <h3>Productos</h3>
+    <input id="q" placeholder="Buscar">
+    <div onclick="buscar()">Buscar</div>
+    <ul id="lista"></ul>
+    <h3>Crear cuenta</h3>
+    <input id="correo" placeholder="Correo">
+    <input id="clave" placeholder="Clave">
+    <div onclick="registrar()">Crear cuenta</div>
+    <script>
+      async function buscar() {
+        const r = await fetch("/productos?q=" + document.getElementById("q").value);
+        const filas = await r.json();
+        document.getElementById("lista").innerHTML = filas.map((p) => "<li>" + p.nombre + " $" + p.precio + "</li>").join("");
+      }
+      async function registrar() {
+        const correo = document.getElementById("correo").value;
+        const clave = document.getElementById("clave").value;
+        await fetch("/registro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ correo, clave }) });
+        localStorage.setItem("clave", clave);
+        alert("Listo");
+      }
+    </script>
+  </body>
+</html>
